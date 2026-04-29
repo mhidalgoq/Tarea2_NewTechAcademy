@@ -1,0 +1,599 @@
+/* ================================================
+   RESET BÁSICO
+================================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ================================================
+   SCROLL SUAVE (Fase B)
+   Permite navegación fluida entre secciones ancla
+================================================ */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ================================================
+   TIPOGRAFÍA BASE (Fase C – Google Fonts)
+   Montserrat: títulos / Open Sans: cuerpo
+================================================ */
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    background-color: #f0f4f8;
+    color: #333;
+}
+
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* ================================================
+   ANIMACIÓN @keyframes – fadeSlideIn (Fase B)
+   Las tarjetas aparecen deslizándose desde abajo
+================================================ */
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(2rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animación para el hero title */
+@keyframes fadeInDown {
+    0%   { opacity: 0; transform: translateY(-2rem); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Animación de pulso para botón hero */
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5); }
+    70%  { box-shadow: 0 0 0 0.8rem rgba(255, 255, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+/* ================================================
+   HEADER
+================================================ */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #1a1a2e;
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.3);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+.logo {
+    max-width: 3.5rem;
+    height: auto;
+}
+
+.site-title {
+    font-size: 1.8rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    flex: 1;
+}
+
+/* NAVEGACIÓN */
+.nav {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* MICROINTERACCIÓN (Fase B) – hover en links de navegación */
+.nav-link {
+    color: #ccc;
+    text-decoration: none;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.3rem 0;
+    border-bottom: 2px solid transparent;
+    /* Transición CSS (Fase B) */
+    transition: color 0.3s ease, border-bottom-color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #e94560;
+    border-bottom-color: #e94560;
+}
+
+/* ================================================
+   HERO + PARALLAX (Fase B – efecto parallax CSS)
+================================================ */
+.parallax {
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.hero {
+    background-image: linear-gradient(rgba(26, 26, 46, 0.75), rgba(26, 26, 46, 0.75)),
+                      url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1600&q=80');
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.hero-content {
+    max-width: 50rem;
+}
+
+/* Animación fadeInDown en el título hero */
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    animation: fadeInDown 1s ease forwards;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #ddd;
+    margin-bottom: 2rem;
+    animation: fadeInDown 1.3s ease forwards;
+}
+
+/* ================================================
+   BOTONES – microinteracciones y transiciones CSS
+================================================ */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    /* Transición CSS (Fase B) */
+    transition: background-color 0.3s ease,
+                transform 0.2s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Botón hero */
+.btn-hero {
+    background-color: #e94560;
+    color: white;
+    animation: pulse 2s infinite, fadeInDown 1.6s ease forwards;
+}
+
+/* MICROINTERACCIÓN hover en botón hero */
+.btn-hero:hover {
+    background-color: #c73652;
+    transform: translateY(-0.2rem);
+    box-shadow: 0 0.5rem 1.2rem rgba(233, 69, 96, 0.45);
+}
+
+/* Botón de tarjeta */
+.btn-card {
+    background-color: #1a1a2e;
+    color: white;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.5rem;
+}
+
+/* MICROINTERACCIÓN hover en botón de tarjeta */
+.btn-card:hover {
+    background-color: #e94560;
+    transform: translateY(-0.15rem);
+    box-shadow: 0 0.4rem 1rem rgba(233, 69, 96, 0.35);
+}
+
+/* Botón contacto */
+.btn-contact {
+    background-color: #e94560;
+    color: white;
+    font-size: 1.1rem;
+    padding: 0.9rem 2.5rem;
+    margin-top: 1.5rem;
+}
+
+.btn-contact:hover {
+    background-color: #c73652;
+    transform: translateY(-0.2rem);
+    box-shadow: 0 0.5rem 1.2rem rgba(233, 69, 96, 0.45);
+}
+
+/* ================================================
+   SECCIÓN SERVICIOS
+================================================ */
+.services {
+    padding: 4rem 5%;
+    max-width: 75rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    color: #1a1a2e;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 3.5rem;
+    height: 0.25rem;
+    background-color: #e94560;
+    margin: 0.5rem auto 0;
+    border-radius: 0.15rem;
+}
+
+/* GRID DE TARJETAS – 3 columnas en desktop (fluido) */
+.cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+/* TARJETAS con animación @keyframes (Fase B) */
+.card {
+    background-color: white;
+    flex: 1 1 18rem;
+    max-width: 22rem;
+    padding: 2rem 1.5rem;
+    border-radius: 0.8rem;
+    box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.08);
+    text-align: center;
+    /* Animación fadeSlideIn (Fase B) */
+    animation: fadeSlideIn 0.8s ease forwards;
+    /* Transición CSS para sombra en hover */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* MICROINTERACCIÓN hover en tarjetas (Fase B) */
+.card:hover {
+    transform: translateY(-0.5rem);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+}
+
+/* Delay escalonado para la animación de entrada */
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.3s; }
+.card:nth-child(3) { animation-delay: 0.5s; }
+
+/* Imágenes flexibles dentro de tarjetas */
+.card img {
+    width: 45%;
+    height: auto;
+    display: block;
+    margin: 0 auto 1.2rem auto;
+    transition: transform 0.3s ease;
+}
+
+/* MICROINTERACCIÓN hover en imágenes */
+.card:hover img {
+    transform: scale(1.07);
+}
+
+.card-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: #1a1a2e;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+}
+
+/* ================================================
+   SECCIÓN NOSOTROS
+================================================ */
+.about {
+    background-color: #1a1a2e;
+    color: white;
+    padding: 4rem 5%;
+}
+
+.about-container {
+    max-width: 75rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about .section-title {
+    color: white;
+}
+
+.about-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.about-item {
+    flex: 1 1 16rem;
+    max-width: 22rem;
+    padding: 2rem;
+    border-radius: 0.8rem;
+    background-color: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* MICROINTERACCIÓN hover en items de nosotros */
+.about-item:hover {
+    background-color: rgba(233, 69, 96, 0.2);
+    border-color: #e94560;
+}
+
+.about-item h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: #e94560;
+}
+
+.about-item p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+/* ================================================
+   SEGUNDO PARALLAX DIVIDER (Fase B – parallax)
+================================================ */
+.parallax-divider {
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 20rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.parallax-2 {
+    background-image: linear-gradient(rgba(26, 26, 46, 0.7), rgba(233, 69, 96, 0.4)),
+                      url('https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=1600&q=80');
+}
+
+.parallax-text {
+    text-align: center;
+    padding: 2rem;
+}
+
+.parallax-text p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: white;
+    font-style: italic;
+    max-width: 40rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* ================================================
+   SECCIÓN CONTACTO
+================================================ */
+.contact {
+    padding: 4rem 5%;
+    max-width: 75rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contact-text {
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 40rem;
+    margin: 0 auto;
+}
+
+/* ================================================
+   FOOTER
+================================================ */
+.footer {
+    background-color: #1a1a2e;
+    color: #aaa;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    font-family: 'Open Sans', sans-serif;
+}
+
+/* ================================================
+   FASE C – MEDIA QUERIES RESPONSIVE
+   Breakpoints: Desktop (>992px) | Tablet (≤992px) | Mobile (≤768px)
+================================================ */
+
+/* ----- TABLET: máximo 992px → 2 columnas ----- */
+@media (max-width: 992px) {
+
+    /* Título hero más pequeño */
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    /* Las tarjetas pasan de 3 a 2 columnas */
+    .card {
+        flex: 1 1 calc(50% - 2rem);
+        max-width: calc(50% - 1rem);
+    }
+
+    /* Section title */
+    .section-title {
+        font-size: 1.7rem;
+    }
+
+    /* About grid 2 columnas */
+    .about-item {
+        flex: 1 1 calc(50% - 2rem);
+        max-width: calc(50% - 1rem);
+    }
+
+    /* Parallax text más pequeño */
+    .parallax-text p {
+        font-size: 1.3rem;
+    }
+
+    /* Site title más compacto */
+    .site-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* ----- MOBILE: máximo 768px → 1 columna ----- */
+@media (max-width: 768px) {
+
+    /* Header apilado */
+    .header {
+        padding: 0.8rem 1rem;
+    }
+
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .site-title {
+        font-size: 1.3rem;
+    }
+
+    .logo {
+        max-width: 2.8rem;
+    }
+
+    /* Navegación ocupa todo el ancho */
+    .nav {
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .nav-link {
+        font-size: 0.88rem;
+    }
+
+    /* Hero más compacto */
+    .hero {
+        min-height: 70vh;
+    }
+
+    .hero-title {
+        font-size: 1.7rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .btn-hero {
+        font-size: 0.9rem;
+        padding: 0.7rem 1.6rem;
+    }
+
+    /* Tarjetas: 1 columna completa */
+    .card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .card img {
+        width: 35%;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+    }
+
+    /* About 1 columna */
+    .about-item {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    /* Parallax simplificado en mobile
+       (background-attachment: fixed puede ser inconsistente en iOS) */
+    .parallax {
+        background-attachment: scroll;
+    }
+
+    .parallax-divider {
+        background-attachment: scroll;
+        min-height: 14rem;
+    }
+
+    .parallax-text p {
+        font-size: 1.1rem;
+    }
+
+    /* Botones más anchos y fáciles de tocar */
+    .btn-card {
+        width: 100%;
+        text-align: center;
+        padding: 0.7rem 1rem;
+    }
+
+    .btn-contact {
+        font-size: 1rem;
+        padding: 0.8rem 2rem;
+    }
+
+    /* Párrafos con tamaño ligeramente reducido */
+    .card-text,
+    .about-item p,
+    .contact-text {
+        font-size: 0.9rem;
+    }
+}
+
+/* ----- PANTALLAS PEQUEÑAS: máximo 480px ----- */
+@media (max-width: 480px) {
+    body {
+        font-size: 0.95rem;
+    }
+
+    .hero-title {
+        font-size: 1.4rem;
+    }
+
+    .services,
+    .about,
+    .contact {
+        padding: 2.5rem 4%;
+    }
+}
